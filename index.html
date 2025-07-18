@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #e0f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 20px auto;
+            border: 5px solid #00796b;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        .profile-image img {
+            width: 100%;
+            height: auto;
+        }
+        .info {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 600px;
+            display: none; /* Hide the info by default */
+        }
+        h1 {
+            color: #00796b;
+            font-size: 2em;
+        }
+        p {
+            color: #555;
+            font-size: 1.2em;
+        }
+        .button {
+            background-color: #00796b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #004d40;
+        }
+    </style>
+    <script>
+        function toggleInfo() {
+            var info = document.getElementById("info");
+            if (info.style.display === "none") {
+                info.style.display = "block"; // Show the info
+            } else {
+                info.style.display = "none"; // Hide the info
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="profile-image">
+        <img src="https://qu.ax/Caemg.jpeg" alt="Ahmed Aligue">
+    </div>
+
+    <h1>Hello, I'm Ahmed Aligue</h1>
+    <button class="button" onclick="toggleInfo()">Show Information</button>
+
+    <div class="info" id="info">
+        <p>Age: 18 years</p>
+        <p>Location: Laayoune, Morocco</p>
+        <p>Studying at: Ibn Battuta High School</p>
+        <p>Hobbies: Programming, reading books, and storytelling</p>
+        <p>Goals in life: To make my parents happy and become one of the best programmers in the world</p>
+    </div>
+
+</body>
+</html>
