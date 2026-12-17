@@ -28,6 +28,8 @@
             animation: gradientBG 12s ease infinite;
             padding: 20px;
             color: #fff;
+            overflow-x: hidden;
+            perspective: 1200px;
         }
 
         @keyframes gradientBG {
@@ -36,8 +38,24 @@
             100% { background-position: 0% 50%; }
         }
 
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(128, 203, 196, 0.22) 0%, rgba(0, 150, 136, 0.08) 40%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
         .card {
             position: relative;
+            z-index: 1;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
@@ -49,6 +67,8 @@
             text-align: center;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
             animation: fadeInCard 0.8s ease-out forwards;
+            transform-style: preserve-3d;
+            transition: transform 0.12s ease-out, box-shadow 0.2s ease;
         }
 
         @keyframes fadeInCard {
@@ -94,6 +114,7 @@
         }
 
         .profile-image {
+            position: relative;
             width: 145px;
             height: 145px;
             margin: 0 auto 14px;
@@ -102,6 +123,13 @@
             background: linear-gradient(135deg, #4db6ac, #80cbc4, #ffffff);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
             animation: float 4s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .profile-image.pulse-surprise {
+            box-shadow: 0 0 0 10px rgba(255, 46, 85, 0.25), 0 0 35px rgba(255, 46, 85, 0.75);
         }
 
         @keyframes float {
@@ -115,6 +143,28 @@
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid rgba(0, 77, 64, 0.8);
+            pointer-events: none;
+        }
+
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.25rem;
+            color: #ff2e55;
+            transform: translate(-50%, -50%) scale(0.5);
+            animation: heartBurst 0.9s ease-out forwards;
+        }
+
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+            }
         }
 
         .status-badge {
@@ -163,7 +213,7 @@
             font-size: 0.98rem;
             color: #b2dfdb;
             font-weight: 400;
-            margin-bottom: 25px;
+            margin-bottom: 16px;
             min-height: 26px;
             display: flex;
             justify-content: center;
@@ -183,6 +233,37 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .tech-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f1f8e9;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .tech-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .tech-pill.html i { color: #ff7043; }
+        .tech-pill.css i { color: #4fc3f7; }
+        .tech-pill.js i { color: #ffee58; }
 
         .button {
             background: #ffffff;
@@ -359,6 +440,12 @@
             transform: scale(0.9);
         }
 
+        @media (pointer: coarse) {
+            .cursor-glow {
+                display: none;
+            }
+        }
+
         @media (max-width: 480px) {
             .card {
                 padding: 30px 20px;
@@ -371,7 +458,9 @@
 </head>
 <body>
 
-    <div class="card">
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="card" id="profileCard">
         <div class="top-controls">
             <button class="ctrl-btn" id="langBtn" onclick="toggleLanguage()">
                 <i class="fas fa-globe"></i>
@@ -382,7 +471,7 @@
             </button>
         </div>
 
-        <div class="profile-image">
+        <div class="profile-image" id="profileImage" ondblclick="triggerHeartSurprise(event)">
             <img src="https://i.ibb.co/vvLstFqb/18000ce9ebc0.png" alt="Ahmed Aligue">
         </div>
 
@@ -396,6 +485,12 @@
             <span id="typingText"></span>
             <span class="cursor"></span>
         </p>
+
+        <div class="tech-stack" aria-label="Skills">
+            <span class="tech-pill html"><i class="fab fa-html5"></i>HTML</span>
+            <span class="tech-pill css"><i class="fab fa-css3-alt"></i>CSS</span>
+            <span class="tech-pill js"><i class="fab fa-js"></i>JS</span>
+        </div>
 
         <button class="button" id="toggleBtn" onclick="toggleInfo()">
             <span id="btnText">Show Information</span>
@@ -649,6 +744,63 @@
 
             const t = translations[currentLang];
             document.getElementById("btnText").textContent = info.classList.contains("show") ? t.hideBtn : t.showBtn;
+        }
+
+        function triggerHeartSurprise(event) {
+            playClick(760);
+            const imgWrap = document.getElementById("profileImage");
+            imgWrap.classList.remove("pulse-surprise");
+            void imgWrap.offsetWidth;
+            imgWrap.classList.add("pulse-surprise");
+            setTimeout(() => imgWrap.classList.remove("pulse-surprise"), 600);
+
+            const rect = imgWrap.getBoundingClientRect();
+            const originX = event.clientX || rect.left + rect.width / 2;
+            const originY = event.clientY || rect.top + rect.height / 2;
+
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement("i");
+                heart.className = "fas fa-heart burst-heart";
+                const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+                const dist = 60 + Math.random() * 55;
+                heart.style.left = `${originX}px`;
+                heart.style.top = `${originY}px`;
+                heart.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+                heart.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+                heart.style.setProperty("--rot", `${(Math.random() - 0.5) * 60}deg`);
+                heart.style.fontSize = `${0.9 + Math.random() * 0.7}rem`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 950);
+            }
+        }
+
+        const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+        if (isFinePointer) {
+            const glow = document.getElementById("cursorGlow");
+            const card = document.getElementById("profileCard");
+
+            document.addEventListener("mousemove", (e) => {
+                glow.style.opacity = "1";
+                glow.style.left = `${e.clientX}px`;
+                glow.style.top = `${e.clientY}px`;
+            });
+
+            document.addEventListener("mouseleave", () => {
+                glow.style.opacity = "0";
+            });
+
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rotateY = (x - 0.5) * 14;
+                const rotateX = (0.5 - y) * 14;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "rotateX(0deg) rotateY(0deg)";
+            });
         }
 
         applyLanguage();
