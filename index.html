@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmed Aligue | Personal Profile</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -12,6 +12,10 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
+        }
+
+        body.ar * {
+            font-family: 'Cairo', sans-serif;
         }
 
         body {
@@ -33,6 +37,7 @@
         }
 
         .card {
+            position: relative;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
@@ -57,10 +62,41 @@
             }
         }
 
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.92);
+        }
+
         .profile-image {
             width: 145px;
             height: 145px;
-            margin: 0 auto 20px;
+            margin: 0 auto 14px;
             border-radius: 50%;
             padding: 5px;
             background: linear-gradient(135deg, #4db6ac, #80cbc4, #ffffff);
@@ -81,6 +117,41 @@
             border: 3px solid rgba(0, 77, 64, 0.8);
         }
 
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #d1fae5;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+            }
+        }
+
         h1 {
             font-size: 1.9rem;
             font-weight: 700;
@@ -89,10 +160,28 @@
         }
 
         .subtitle {
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             color: #b2dfdb;
-            font-weight: 300;
+            font-weight: 400;
             margin-bottom: 25px;
+            min-height: 26px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.05em;
+            background: #80cbc4;
+            animation: blink 0.75s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .button {
@@ -108,7 +197,7 @@
             align-items: center;
             gap: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .button:hover {
@@ -118,7 +207,7 @@
         }
 
         .button:active {
-            transform: scale(0.96);
+            transform: scale(0.94);
         }
 
         .button i {
@@ -152,12 +241,25 @@
             gap: 14px;
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.25s ease, background 0.25s ease;
+            transition: transform 0.2s ease, background 0.2s ease;
+            cursor: pointer;
+        }
+
+        body.ar .info-item {
+            text-align: right;
         }
 
         .info-item:hover {
             transform: translateX(6px);
             background: rgba(255, 255, 255, 0.15);
+        }
+
+        body.ar .info-item:hover {
+            transform: translateX(-6px);
+        }
+
+        .info-item:active {
+            transform: scale(0.98);
         }
 
         .info-item i {
@@ -243,7 +345,7 @@
             justify-content: center;
             font-size: 1.25rem;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .social-btn:hover {
@@ -251,6 +353,10 @@
             background: #ffffff;
             color: #00695c;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-btn:active {
+            transform: scale(0.9);
         }
 
         @media (max-width: 480px) {
@@ -266,12 +372,30 @@
 <body>
 
     <div class="card">
+        <div class="top-controls">
+            <button class="ctrl-btn" id="langBtn" onclick="toggleLanguage()">
+                <i class="fas fa-globe"></i>
+                <span id="langText">AR</span>
+            </button>
+            <button class="ctrl-btn" id="soundBtn" onclick="toggleSound()" aria-label="Toggle Sound">
+                <i class="fas fa-volume-high" id="soundIcon"></i>
+            </button>
+        </div>
+
         <div class="profile-image">
             <img src="https://i.ibb.co/vvLstFqb/18000ce9ebc0.png" alt="Ahmed Aligue">
         </div>
 
-        <h1>Ahmed Aligue</h1>
-        <p class="subtitle">Aspiring Programmer & Storyteller</p>
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span id="statusText">Building & Coding</span>
+        </div>
+
+        <h1 id="nameText">Ahmed Aligue</h1>
+        <p class="subtitle">
+            <span id="typingText"></span>
+            <span class="cursor"></span>
+        </p>
 
         <button class="button" id="toggleBtn" onclick="toggleInfo()">
             <span id="btnText">Show Information</span>
@@ -279,101 +403,254 @@
         </button>
 
         <div class="info-wrapper" id="info">
-            <div class="info-item">
+            <div class="info-item" onclick="playClick(520)">
                 <i class="fas fa-birthday-cake"></i>
                 <div class="info-text">
-                    <strong>Age</strong>
+                    <strong id="labelAge">Age</strong>
                     <span id="ageDisplay">Loading...</span>
                 </div>
             </div>
 
-            <div class="info-item">
+            <div class="info-item" onclick="playClick(520)">
                 <i class="fas fa-map-marker-alt"></i>
                 <div class="info-text">
-                    <strong>Location</strong>
-                    Laayoune, Morocco
+                    <strong id="labelLocation">Location</strong>
+                    <span id="valLocation">Laayoune, Morocco</span>
                 </div>
             </div>
 
-            <div class="info-item">
+            <div class="info-item" onclick="playClick(520)">
                 <i class="fas fa-graduation-cap"></i>
                 <div class="info-text">
-                    <strong>Education</strong>
-                    2nd Year Baccalaureate (2 Bac) – Ajman High School
+                    <strong id="labelEdu">Education</strong>
+                    <span id="valEdu">2nd Year Baccalaureate (2 Bac) – Ajman High School</span>
                 </div>
             </div>
 
-            <div class="info-item">
+            <div class="info-item" onclick="playClick(520)">
                 <i class="fas fa-code"></i>
                 <div class="info-text">
-                    <strong>Hobbies</strong>
-                    Programming, reading books, and storytelling
+                    <strong id="labelHobbies">Hobbies</strong>
+                    <span id="valHobbies">Programming, reading books, and storytelling</span>
                 </div>
             </div>
 
-            <div class="info-item">
+            <div class="info-item" onclick="playClick(520)">
                 <i class="fas fa-rocket"></i>
                 <div class="info-text">
-                    <strong>Goals</strong>
+                    <strong id="labelGoals">Goals</strong>
                     <ul class="goals-list">
-                        <li>Make my parents happy</li>
+                        <li id="goal1">Make my parents happy</li>
                         <li>
-                            Stay with
+                            <span id="goal2">Stay with</span>
                             <span class="heart-k" aria-label="K in red heart">
                                 <i class="fas fa-heart" style="position:absolute;"></i>
                                 <span>K</span>
                             </span>
                         </li>
-                        <li>Become one of the best programmers in the world</li>
+                        <li id="goal3">Become one of the best programmers in the world</li>
                     </ul>
                 </div>
             </div>
         </div>
 
         <div class="social-links">
-            <a href="https://www.instagram.com/ah.aligue/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram">
+            <a href="https://www.instagram.com/ah.aligue/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram" onclick="playClick(640)">
                 <i class="fab fa-instagram"></i>
             </a>
-            <a href="https://github.com/Ahmedaligue" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub">
+            <a href="https://github.com/Ahmedaligue" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub" onclick="playClick(640)">
                 <i class="fab fa-github"></i>
             </a>
-            <a href="https://wa.me/212621841793" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp">
+            <a href="https://wa.me/212621841793" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp" onclick="playClick(640)">
                 <i class="fab fa-whatsapp"></i>
             </a>
         </div>
     </div>
 
     <script>
+        let currentLang = "en";
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        let typingTimer = null;
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function playClick(freq = 580) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.6, audioCtx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.06);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById("soundIcon");
+            icon.className = soundEnabled ? "fas fa-volume-high" : "fas fa-volume-xmark";
+            if (soundEnabled) playClick(700);
+        }
+
         function calculateAge(birthDateString) {
             const birthDate = new Date(birthDateString);
             const today = new Date();
-
             let age = today.getFullYear() - birthDate.getFullYear();
             const monthDiff = today.getMonth() - birthDate.getMonth();
-
             if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
                 age--;
             }
-
             return age;
         }
 
-        document.getElementById("ageDisplay").textContent = `${calculateAge("2007-05-18")} years old`;
+        const ageValue = calculateAge("2007-05-18");
+
+        const translations = {
+            en: {
+                dir: "ltr",
+                langBtn: "AR",
+                status: "Building & Coding",
+                name: "Ahmed Aligue",
+                phrases: [
+                    "Aspiring Programmer",
+                    "Storyteller",
+                    "Creative Developer"
+                ],
+                showBtn: "Show Information",
+                hideBtn: "Hide Information",
+                labelAge: "Age",
+                ageText: `${ageValue} years old`,
+                labelLocation: "Location",
+                valLocation: "Laayoune, Morocco",
+                labelEdu: "Education",
+                valEdu: "2nd Year Baccalaureate (2 Bac) – Ajman High School",
+                labelHobbies: "Hobbies",
+                valHobbies: "Programming, reading books, and storytelling",
+                labelGoals: "Goals",
+                goal1: "Make my parents happy",
+                goal2: "Stay with",
+                goal3: "Become one of the best programmers in the world"
+            },
+            ar: {
+                dir: "rtl",
+                langBtn: "EN",
+                status: "أبني وأبرمج",
+                name: "أحمد عليك",
+                phrases: [
+                    "مبرمج طموح",
+                    "راوي قصص",
+                    "مطور مبدع"
+                ],
+                showBtn: "عرض المعلومات",
+                hideBtn: "إخفاء المعلومات",
+                labelAge: "العمر",
+                ageText: `${ageValue} سنة`,
+                labelLocation: "الموقع",
+                valLocation: "العيون، المغرب",
+                labelEdu: "التعليم",
+                valEdu: "الثانية باكالوريا – ثانوية عجمان",
+                labelHobbies: "الهوايات",
+                valHobbies: "البرمجة، قراءة الكتب، وتطوير روبوتات واتساب",
+                labelGoals: "الأهداف",
+                goal1: "إسعاد والديّ",
+                goal2: "البقاء مع",
+                goal3: "أن أصبح واحداً من أفضل المبرمجين في العالم"
+            }
+        };
+
+        function typeLoop() {
+            const phrases = translations[currentLang].phrases;
+            const currentPhrase = phrases[phraseIndex % phrases.length];
+            const el = document.getElementById("typingText");
+
+            if (!isDeleting) {
+                charIndex++;
+                el.textContent = currentPhrase.slice(0, charIndex);
+                if (charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    typingTimer = setTimeout(typeLoop, 1500);
+                    return;
+                }
+                typingTimer = setTimeout(typeLoop, 85);
+            } else {
+                charIndex--;
+                el.textContent = currentPhrase.slice(0, charIndex);
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typingTimer = setTimeout(typeLoop, 350);
+                    return;
+                }
+                typingTimer = setTimeout(typeLoop, 45);
+            }
+        }
+
+        function resetTyping() {
+            clearTimeout(typingTimer);
+            phraseIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            document.getElementById("typingText").textContent = "";
+            typeLoop();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = t.dir;
+            document.body.classList.toggle("ar", currentLang === "ar");
+
+            document.getElementById("langText").textContent = t.langBtn;
+            document.getElementById("statusText").textContent = t.status;
+            document.getElementById("nameText").textContent = t.name;
+            document.getElementById("labelAge").textContent = t.labelAge;
+            document.getElementById("ageDisplay").textContent = t.ageText;
+            document.getElementById("labelLocation").textContent = t.labelLocation;
+            document.getElementById("valLocation").textContent = t.valLocation;
+            document.getElementById("labelEdu").textContent = t.labelEdu;
+            document.getElementById("valEdu").textContent = t.valEdu;
+            document.getElementById("labelHobbies").textContent = t.labelHobbies;
+            document.getElementById("valHobbies").textContent = t.valHobbies;
+            document.getElementById("labelGoals").textContent = t.labelGoals;
+            document.getElementById("goal1").textContent = t.goal1;
+            document.getElementById("goal2").textContent = t.goal2;
+            document.getElementById("goal3").textContent = t.goal3;
+
+            const isOpen = document.getElementById("info").classList.contains("show");
+            document.getElementById("btnText").textContent = isOpen ? t.hideBtn : t.showBtn;
+            resetTyping();
+        }
+
+        function toggleLanguage() {
+            playClick(660);
+            currentLang = currentLang === "en" ? "ar" : "en";
+            applyLanguage();
+        }
 
         function toggleInfo() {
+            playClick(480);
             const info = document.getElementById("info");
             const btn = document.getElementById("toggleBtn");
-            const btnText = document.getElementById("btnText");
-
             info.classList.toggle("show");
             btn.classList.toggle("active");
 
-            if (info.classList.contains("show")) {
-                btnText.textContent = "Hide Information";
-            } else {
-                btnText.textContent = "Show Information";
-            }
+            const t = translations[currentLang];
+            document.getElementById("btnText").textContent = info.classList.contains("show") ? t.hideBtn : t.showBtn;
         }
+
+        applyLanguage();
     </script>
 
 </body>
