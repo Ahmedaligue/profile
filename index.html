@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmed Aligue | Personal Profile</title>
-    <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -28,14 +26,12 @@
             color: #fff;
         }
 
-        /* Background Animation */
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Main Card Container (Glassmorphism) */
         .card {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(15px);
@@ -61,7 +57,6 @@
             }
         }
 
-        /* Profile Image with Floating Animation */
         .profile-image {
             width: 145px;
             height: 145px;
@@ -86,7 +81,6 @@
             border: 3px solid rgba(0, 77, 64, 0.8);
         }
 
-        /* Typography */
         h1 {
             font-size: 1.9rem;
             font-weight: 700;
@@ -101,7 +95,6 @@
             margin-bottom: 25px;
         }
 
-        /* Toggle Button */
         .button {
             background: #ffffff;
             color: #00695c;
@@ -136,7 +129,6 @@
             transform: rotate(180deg);
         }
 
-        /* Info Section with Smooth Expand Animation */
         .info-wrapper {
             max-height: 0;
             overflow: hidden;
@@ -145,7 +137,7 @@
         }
 
         .info-wrapper.show {
-            max-height: 600px;
+            max-height: 650px;
             opacity: 1;
             margin-top: 25px;
         }
@@ -191,7 +183,37 @@
             margin-bottom: 2px;
         }
 
-        /* Responsive */
+        .social-links {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .social-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            background: #ffffff;
+            color: #00695c;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
         @media (max-width: 480px) {
             .card {
                 padding: 30px 20px;
@@ -206,7 +228,7 @@
 
     <div class="card">
         <div class="profile-image">
-            <img src="https://qu.ax/Caemg.jpeg" alt="Ahmed Aligue">
+            <img src="https://qu.ax/Gb80L" alt="Ahmed Aligue">
         </div>
 
         <h1>Ahmed Aligue</h1>
@@ -222,7 +244,7 @@
                 <i class="fas fa-birthday-cake"></i>
                 <div class="info-text">
                     <strong>Age</strong>
-                    18 years old
+                    <span id="ageDisplay">Loading...</span>
                 </div>
             </div>
 
@@ -258,9 +280,37 @@
                 </div>
             </div>
         </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/ah.aligue/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://github.com/Ahmedaligue" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://wa.me/212621841793" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
     </div>
 
     <script>
+        function calculateAge(birthDateString) {
+            const birthDate = new Date(birthDateString);
+            const today = new Date();
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age;
+        }
+
+        document.getElementById("ageDisplay").textContent = `${calculateAge("2007-05-18")} years old`;
+
         function toggleInfo() {
             const info = document.getElementById("info");
             const btn = document.getElementById("toggleBtn");
