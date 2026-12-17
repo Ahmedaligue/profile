@@ -190,15 +190,36 @@
         }
 
         .goals-list li {
-            margin-bottom: 4px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .goals-list li:last-child {
             margin-bottom: 0;
         }
 
-        .red-heart {
+        .heart-k {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 22px;
             color: #ff2e55;
+            font-size: 1.25rem;
+            vertical-align: middle;
+        }
+
+        .heart-k span {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 2px;
         }
 
         .social-links {
@@ -246,7 +267,7 @@
 
     <div class="card">
         <div class="profile-image">
-            <img src="https://qu.ax/Gb80L" alt="Ahmed Aligue">
+            <img src="https://i.ibb.co/vvLstFqb/18000ce9ebc0.png" alt="Ahmed Aligue">
         </div>
 
         <h1>Ahmed Aligue</h1>
@@ -296,7 +317,13 @@
                     <strong>Goals</strong>
                     <ul class="goals-list">
                         <li>Make my parents happy</li>
-                        <li>Stay with K <span class="red-heart">❤️</span></li>
+                        <li>
+                            Stay with
+                            <span class="heart-k" aria-label="K in red heart">
+                                <i class="fas fa-heart" style="position:absolute;"></i>
+                                <span>K</span>
+                            </span>
+                        </li>
                         <li>Become one of the best programmers in the world</li>
                     </ul>
                 </div>
