@@ -133,11 +133,11 @@
             max-height: 0;
             overflow: hidden;
             opacity: 0;
-            transition: max-height 0.6s ease, opacity 0.5s ease, margin-top 0.4s ease;
+            transition: max-height 0.7s ease, opacity 0.5s ease, margin-top 0.4s ease;
         }
 
         .info-wrapper.show {
-            max-height: 650px;
+            max-height: 750px;
             opacity: 1;
             margin-top: 25px;
         }
@@ -181,6 +181,24 @@
             letter-spacing: 0.8px;
             color: #b2dfdb;
             margin-bottom: 2px;
+        }
+
+        .goals-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 4px;
+        }
+
+        .goals-list li {
+            margin-bottom: 4px;
+        }
+
+        .goals-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .red-heart {
+            color: #ff2e55;
         }
 
         .social-links {
@@ -260,7 +278,7 @@
                 <i class="fas fa-graduation-cap"></i>
                 <div class="info-text">
                     <strong>Education</strong>
-                    Ibn Battuta High School
+                    2nd Year Baccalaureate (2 Bac) – Ajman High School
                 </div>
             </div>
 
@@ -275,8 +293,12 @@
             <div class="info-item">
                 <i class="fas fa-rocket"></i>
                 <div class="info-text">
-                    <strong>Life Goals</strong>
-                    To make my parents happy and become one of the best programmers in the world.
+                    <strong>Goals</strong>
+                    <ul class="goals-list">
+                        <li>Make my parents happy</li>
+                        <li>Stay with K <span class="red-heart">❤️</span></li>
+                        <li>Become one of the best programmers in the world</li>
+                    </ul>
                 </div>
             </div>
         </div>
