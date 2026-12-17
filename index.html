@@ -431,7 +431,7 @@
                 <i class="fas fa-code"></i>
                 <div class="info-text">
                     <strong id="labelHobbies">Hobbies</strong>
-                    <span id="valHobbies">Programming, reading books, and storytelling</span>
+                    <span id="valHobbies">Programming, reading books, and reading novels</span>
                 </div>
             </div>
 
@@ -445,7 +445,7 @@
                             <span id="goal2">Stay with</span>
                             <span class="heart-k" aria-label="K in red heart">
                                 <i class="fas fa-heart" style="position:absolute;"></i>
-                                <span>K</span>
+                                <span id="heartLetter">K</span>
                             </span>
                         </li>
                         <li id="goal3">Become one of the best programmers in the world</li>
@@ -525,7 +525,6 @@
                 name: "Ahmed Aligue",
                 phrases: [
                     "Aspiring Programmer",
-                    "Storyteller",
                     "Creative Developer"
                 ],
                 showBtn: "Show Information",
@@ -537,10 +536,11 @@
                 labelEdu: "Education",
                 valEdu: "2nd Year Baccalaureate (2 Bac) – Ajman High School",
                 labelHobbies: "Hobbies",
-                valHobbies: "Programming, reading books, and storytelling",
+                valHobbies: "Programming, reading books, and reading novels",
                 labelGoals: "Goals",
                 goal1: "Make my parents happy",
                 goal2: "Stay with",
+                heartLetter: "K",
                 goal3: "Become one of the best programmers in the world"
             },
             ar: {
@@ -550,7 +550,6 @@
                 name: "أحمد عليك",
                 phrases: [
                     "مبرمج طموح",
-                    "راوي قصص",
                     "مطور مبدع"
                 ],
                 showBtn: "عرض المعلومات",
@@ -562,10 +561,11 @@
                 labelEdu: "التعليم",
                 valEdu: "الثانية باكالوريا – ثانوية عجمان",
                 labelHobbies: "الهوايات",
-                valHobbies: "البرمجة، قراءة الكتب، وتطوير روبوتات واتساب",
+                valHobbies: "البرمجة، قراءة الكتب، وقراءة الروايات",
                 labelGoals: "الأهداف",
                 goal1: "إسعاد والديّ",
                 goal2: "البقاء مع",
+                heartLetter: "k",
                 goal3: "أن أصبح واحداً من أفضل المبرمجين في العالم"
             }
         };
@@ -626,6 +626,7 @@
             document.getElementById("labelGoals").textContent = t.labelGoals;
             document.getElementById("goal1").textContent = t.goal1;
             document.getElementById("goal2").textContent = t.goal2;
+            document.getElementById("heartLetter").textContent = t.heartLetter;
             document.getElementById("goal3").textContent = t.goal3;
 
             const isOpen = document.getElementById("info").classList.contains("show");
